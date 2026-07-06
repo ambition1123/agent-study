@@ -1,0 +1,51 @@
+# 工具配置文件
+# 定义从哪些来源加载工具
+
+# 【本地工具】从 Python 模块加载
+local_tools:
+  - name: "core_tools"
+    module: "agent.tools"  # 现有的核心工具
+
+  - name: "weather_tools"
+    module: "agent.weather_tools"  # 天气工具（Open-Meteo API）
+
+  - name: "example_tools"
+    module: "agent.example_tools"  # 示例工具
+
+  # 可以添加自己写的工具包
+  # - name: "my_custom_tools"
+  #   module: "my_tools.custom"
+
+# 【API 工具】将网络 API 包装为工具
+api_tools:
+  - name: "weather_api"
+    config:
+      tools:
+        - name: "get_weather"
+          description: "查询指定城市的天气情况"
+          endpoint: "https://api.open-meteo.com/v1/forecast"
+          method: "GET"
+          params:
+            - latitude
+            - longitude
+            - temperature_unit
+
+        - name: "get_coordinates"
+          description: "根据城市名获取坐标"
+          endpoint: "https://geocoding-api.open-meteo.com/v1/search"
+          method: "GET"
+          params:
+            - name
+            - language
+
+  # 可以添加更多 API 工具
+  # - name: "search_api"
+  #   config:
+  #     tools:
+  #       - name: "web_search"
+  #         description: "搜索网络内容"
+  #         endpoint: "https://api.search.com/search"
+  #         method: "GET"
+  #         params:
+  #           - query
+  #           - limit
